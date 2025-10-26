@@ -1,8 +1,18 @@
 module(name = "my_app")
 
 bazel_dep(
+    name = "rules_kotlin",
+    version = "2.1.9",
+)
+
+bazel_dep(
     name = "rules_jvm_external",
     version = "6.8",
+)
+
+local_path_override(
+    module_name = "rules_jvm_external",
+    path = "/Users/smocherla/src/rules_jvm_external",
 )
 
 bazel_dep(
@@ -13,24 +23,34 @@ bazel_dep(
 maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
 
 maven.install(
+    name = "my_maven",
     artifacts = [
+        "androidx.core:core:1.10.1",
         "androidx.core:core-ktx:1.10.1",
         "androidx.appcompat:appcompat:1.6.1",
         "androidx.constraintlayout:constraintlayout:2.1.4",
         "androidx.navigation:navigation-fragment-ktx:2.6.0",
         "androidx.navigation:navigation-ui-ktx:2.6.0",
-        "junit:junit:4.13.2",
-        "androidx.test.espresso:espresso-core:3.5.1",
+        "androidx.fragment:fragment-ktx:1.6.1",
         "com.google.android.material:material:1.10.0",
-        "androidx.test.ext:junit:1.1.5",
     ],
     lock_file = "//:maven_install.json",
     repositories = [
         "https://maven.google.com/",
         "https://repo1.maven.org/maven2/",
     ],
-    version_conflict_policy = "pinned",
-    #  resolver = "coursier",
+    resolver = "gradle",
 )
 
-use_repo(maven, "maven")
+use_repo(maven, "my_maven")
+
+remote_android_extensions = use_extension(
+    "@rules_android//bzlmod_extensions:android_extensions.bzl",
+    "remote_android_tools_extensions",
+)
+
+use_repo(remote_android_extensions, "android_tools")
+
+android_sdk_repository_extension = use_extension("@rules_android//rules/android_sdk_repository:rule.bzl", "android_sdk_repository_extension")
+
+use_repo(android_sdk_repository_extension, "androidsdk")

@@ -1,1 +1,44 @@
 load("@rules_android//rules:rules.bzl", "android_binary", "android_library")
+load("@rules_kotlin//kotlin:android.bzl", "kt_android_library")
+
+package(
+    default_visibility = ["//src:__subpackages__"],
+)
+
+kt_android_library(
+    name = "myapplication",
+    srcs = [
+        "java/com/example/myapplication/FirstFragment.kt",
+        "java/com/example/myapplication/MainActivity.kt",
+        "java/com/example/myapplication/SecondFragment.kt",
+    ],
+    custom_package = "com.example.myapplication",
+    manifest = "AndroidManifest.xml",
+    resource_files = glob(["res/**/*"]),
+    deps = [
+        "@my_maven//:androidx_activity_activity",
+        "@my_maven//:androidx_appcompat_appcompat",
+        "@my_maven//:androidx_core_core",
+        "@my_maven//:androidx_core_core_ktx",
+        "@my_maven//:androidx_fragment_fragment",
+        "@my_maven//:androidx_fragment_fragment_ktx",
+        "@my_maven//:androidx_navigation_navigation_fragment",
+        "@my_maven//:androidx_navigation_navigation_ui_ktx",
+    ],
+)
+
+android_binary(
+    name = "app",
+    manifest = "AndroidManifest.xml",
+    resource_files = glob(["res/**/*"]),
+    deps = [
+        ":myapplication",
+        "@my_maven//:androidx_appcompat_appcompat",
+        "@my_maven//:androidx_core_core",
+        "@my_maven//:androidx_core_core_ktx",
+        "@my_maven//:androidx_fragment_fragment",
+        "@my_maven//:androidx_fragment_fragment_ktx",
+        "@my_maven//:androidx_navigation_navigation_fragment",
+        "@my_maven//:androidx_navigation_navigation_ui_ktx",
+    ],
+)
