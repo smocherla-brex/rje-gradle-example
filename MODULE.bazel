@@ -33,6 +33,8 @@ maven.install(
         "androidx.navigation:navigation-ui-ktx:2.6.0",
         "androidx.fragment:fragment-ktx:1.6.1",
         "com.google.android.material:material:1.10.0",
+        "junit:junit:4.13.2",
+        "androidx.test.espresso:espresso-core:3.5.1",
     ],
     lock_file = "//:maven_install.json",
     repositories = [
