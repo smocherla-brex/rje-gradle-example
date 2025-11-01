@@ -16,5 +16,5 @@
 local.properties
 bazel-bin
 bazel-out
-bazel-MyApplication
+bazel-MyApplication/
 bazel-testlogs

@@ -10,9 +10,11 @@ bazel_dep(
     version = "6.8",
 )
 
-local_path_override(
+# To pull in https://github.com/bazel-contrib/rules_jvm_external/pull/1472
+git_override(
     module_name = "rules_jvm_external",
-    path = "/Users/smocherla/src/rules_jvm_external",
+    commit = "4e6351b98768805f8c84f4b03db0d1d2b2735dc5",
+    remote = "git@github.com:smocherla-brex/rules_jvm_external.git",
 )
 
 bazel_dep(
@@ -42,7 +44,7 @@ maven.install(
         "https://maven.google.com/",
         "https://repo1.maven.org/maven2/",
     ],
-    resolver = "maven",
+    resolver = "gradle",
 )
 
 use_repo(maven, "my_maven")
